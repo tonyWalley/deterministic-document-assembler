@@ -1,22 +1,35 @@
 # Deterministic Document Assembler
 
-A small, generic Python 3.11+ utility for assembling UTF-8 Markdown documents from an ordered JSON manifest. This repository is **private development work** and is not yet licensed or approved for public release.
+A generic Python 3.11+ tool for assembling UTF-8 Markdown files in a declared order, with SHA-256 integrity receipts.
 
-## Install and test
+**Status:** private development preview. This repository is not yet licensed or approved for public release.
+
+## Install
 
 ```sh
-python -m pip install -e . pytest
+python -m pip install -e .
+```
+
+## Example
+
+```sh
+deterministic-document-assembler --manifest examples/manifest.json --root examples --output assembled.md
+```
+
+Or run `python -m deterministic_document_assembler` with the same arguments. The command creates `assembled.md` and prints a JSON receipt containing the source filenames, byte sizes, SHA-256 hashes, and output hash. It refuses to overwrite an existing file.
+
+A manifest contains exactly `files` (a nonempty list of relative Markdown paths) and `separator` (a string). See `examples/manifest.json`.
+
+## Development
+
+```sh
+python -m pip install -e . pytest build
 python -m pytest -q
+python -m build
 ```
 
-## Run
+## Security and limitations
 
-```sh
-python -m deterministic_document_assembler --manifest examples/manifest.json --root examples --output assembled.md
-```
+The assembler rejects path traversal and symlinked source components and validates UTF-8. Do not run against source directories concurrently writable by an untrusted process. There are no input-size limits, and an interrupted output write can leave a partial file. See `docs/SECURITY.md`.
 
-The tool writes the assembled Markdown and prints SHA-256 integrity receipts. It refuses to overwrite an existing output. Manifests contain only `files` (a nonempty array of relative `.md` paths) and `separator` (a string).
-
-## Limitations
-
-This is an early standalone implementation, not the complete Project Incubator UPAE engine. It has not undergone full security, portability, concurrency, or release-readiness review. See `RELEASE_CHECKLIST.md`. No license has been granted for redistribution.
+This is a small standalone implementation, not the full private Project Incubator UPAE engine. No license or redistribution permission has yet been granted.

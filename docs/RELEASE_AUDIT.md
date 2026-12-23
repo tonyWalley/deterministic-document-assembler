@@ -1,10 +1,18 @@
-# Release audit (work in progress)
+# Prepublication release audit
 
-- Public-facing source is a new generic implementation rather than a direct copy of private UPAE implementation.
-- Repository currently private; no public release approved.
-- No license granted yet; owner must approve a license.
-- CI runs tests on Python 3.11. Add Python 3.12/3.13 matrix and packaging verification before release.
-- Review source history and any copied assets before changing visibility.
-- Confirm ownership and rights to publish, including employer-related IP boundaries.
-- Address unbounded inputs and crash-atomic output before advertising hostile-input safety.
-- Confirm README examples and installation on a clean host.
+## Completed
+- New generic implementation; original private UPAE repository unchanged.
+- Tests on the private development branch; GitHub Actions validates Python 3.11, 3.12, 3.13.
+- Package declares an installed CLI entry point.
+- CI builds wheel and source distribution.
+- No license or public release authorized.
+
+## Still required
+- Confirm CI on this commit, including packaging.
+- Review full git history and any generated distribution files for sensitive information.
+- Review source ownership and rights to release.
+- Choose an open-source license with explicit owner approval.
+- Improve resource limits and crash-safe output semantics.
+- Test installation from the built wheel in a clean environment.
+- Confirm public README and release positioning before visibility change.
+- Obtain explicit approval before making public or applying for Codex for OSS.
