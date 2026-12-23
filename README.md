@@ -2,7 +2,7 @@
 
 A generic Python 3.11+ tool for assembling UTF-8 Markdown files in a declared order, with SHA-256 integrity receipts.
 
-**Status:** private development preview; public release requires owner approval.
+**Status:** Initial public release v0.1.0.
 
 ## Install
 
@@ -32,8 +32,8 @@ python -m build
 
 Path traversal and symlinked source components are rejected; inputs are bounded and validated as UTF-8. Output creation is atomic and refuses to overwrite existing files on filesystems supporting hard links. Do not run against source directories concurrently writable by untrusted processes. See `docs/SECURITY.md`.
 
-This is a standalone implementation, not the full private Project Incubator UPAE engine.
+This is a standalone implementation.
 
 ## License
 
-MIT. See [LICENSE](LICENSE). Public distribution is pending explicit owner approval.
+MIT. See [LICENSE](LICENSE).
